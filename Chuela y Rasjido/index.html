@@ -1,0 +1,93 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta description="pagina principal">
+	<meta keywords="">
+	<meta author="Cheula y Rasjido">
+	<title>CH Astro</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+	 <nav>
+    <a href="UWU.html" class="hd">Inicio</a>
+    <a href="c.html" class="hd">Constelaciones</a>
+    <a href="e.html" class="hd">Eclipces</a>
+    <a href="r.html" class="hd">Reservas</a>
+  </nav>
+</header>
+
+	<main>
+	<h1 style="">AstroGaze</h1>
+					<audio id="ng" src="ng.mp3"></audio>
+	<button class="bespa" onclick="lanzar()" style="margin-left: 150px; margin-top: 10px;">
+		<img src="moon.png">
+	</button>
+	  <img src="coer.gif" class="gif" id="coer">
+	  <script>
+    function lanzar() { /*asigna nombre a la función*/
+      const cohete = document.getElementById('coer'); /*con el id guarda el elemento como la variable cohete*/
+      cohete.classList.remove('mover'); /*si el mover estaba ctivo lo detiene*/
+      void cohete.offsetWidth; /*reseta la animación*/          
+      cohete.classList.add('mover'); /*reactiva el mover del css*/
+      	const audio=document.getElementById('ng'); /*asigna al elemento la variable audio*/
+      	audio.currentTime=0;/*reinicia el audio desde el principio*/
+      	audio.play(); /*activa el audio*/
+
+      	setTimeout(()=>{  /*pausa el audio despues de 3,5*/
+      		audio.pause(); 
+      		audio.currentTime=0;
+      	}, 3500);
+      }   
+    
+  </script>
+ </main>
+	  
+
+<section style="display: flex; flex-direction: column;align-items: center;">
+ 	<div class="ss" style="margin-top: 10%;">
+ 	<img src="tierra.png" class="pl2">
+  </div>
+
+</section>
+<section>
+<h3 style="margin-top: -350px; margin-right: 20px;" class="textito2">Planeta Tierra</h3>
+<h4 style="margin-top: -250px;  margin-right: 25px;" class="textito2"> 9,81 m/s²</h4>
+<h3 style="margin-top: -255px; ; font-size: 50px;" class="textito">Oasis con vida y agua liquida</h3>
+<h4 style="margin-top: -50px; margin-left: 10px; font-size: 25px;" class="textito">Atmosfera rica en oxigeno y campo magnetico protector</h4>
+</section>
+
+<section style="display: flex; flex-direction: column;align-items: center; margin-top: 700px;">
+ 	<div class="ss" style="margin-top: 10%;">
+ 	<img src="marte.png" class="pl2" style="height: 400px">
+  </div>
+
+</section>
+<section>
+<h3 style="margin-top: -350px;  margin-left: 250px; color:#f0d8d8;" class="textito">Marte</h3>
+<h4 style="margin-top: -120px; margin-left: 280px; color:#cc9595 ;" class="textito"> 3,71 m/s²</h4>
+<h3 style="margin-top: -90px;  font-size: 50px; margin-right: 190px; color:#f0d8d8 ;" class="textito2">El desierto rojo</h3>
+<h4 style="margin-top: -30px; ;font-size: 25px;margin-right: 50px; color:#cc9595 ;" class="textito2">Su suelo de óxido de hierro le da su color característico.</h4>
+</section>
+
+<section style="display: flex; flex-direction: column;align-items: center; margin-top: 700px;">
+ 	<div class="ss" style="margin-top: 10%;">
+ 	<img src="jupiter.png" class="pl2" style="height: 900px;">
+  </div>
+
+</section>
+<section>
+<h3 style="margin-top: -350px;  margin-right: 250px; color:#f0dfd8 ;" class="textito2">Jupiter</h3>
+<h4 style="margin-top: -230px;  margin-right: 290px; color:#cca995 ;" class="textito2"> 24,79 m/s²</h4>
+<h3 style="margin-top: -385px; ; font-size: 50px; margin-left: 150px; color:#f0dfd8 ;" class="textito">Gigante colosal</h3>
+<h4 style="margin-top: -50px; font-size: 25px; margin-left: 140px; color:#cca995 ;" class="textito">Hecho de gas sin superficie solida.</h4>
+
+</section>
+<h2 style="margin-top:900px"> Proximamente más...</h2>
+</body>
+<footer >
+    <p style="color: white;">Cheula's Corporations®</p>
+   
+  </footer>
+  </html>

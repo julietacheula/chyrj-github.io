@@ -1,0 +1,585 @@
+body{
+	background: linear-gradient(180deg, #010f26, #010f26, #030112, #050008); /*degrade*/
+	background-repeat: no-repeat;
+  background-size: cover;
+	min-height: 100vh; /*cubre toda la pantalla*/
+	position: relative; /*permite que el after y before funcionen*/
+}
+/*animacion de estrellas*/
+body::before{
+	content:""; /*lo convierte en pseudo elemento*/
+	position: fixed; /*capa fija*/
+	top: 0;
+	left:0;
+	width: 100%;
+	height:100%;
+	background-image: url(E4.png);
+	background-size: 305px 305px;
+	background-repeat: repeat;
+	opacity: 0.5;
+	z-index: -1; /*lo lleva a una capa atras del contenido*/
+  animation: es2 linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 100%; /*sincroniza el scroll con la pagina*/
+	
+}
+/*animacion de estellas 2*/
+body::after{
+  content:"";
+  position: fixed;
+  top: 0;
+  left:0;
+  width: 100%;
+  height:100%;
+  background-image: url(E5.png);
+  background-size: 505px 205px;
+  background-repeat: repeat;
+  opacity: 0.3;
+  z-index: -1;
+  animation: es3 linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 200%; 
+  }
+@keyframes es3{
+  from{
+      opacity: 0;
+      scale: 0.1;
+  }
+  to{
+    opacity: 0.3;
+    scale: 1;
+  }
+}
+@keyframes es2{
+  from{
+      opacity: 0;
+      scale: 1;
+  }
+  to{
+    opacity: 0.5;
+    scale: 1;
+  }
+
+}
+
+header {
+      padding: 20px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.0);
+    }
+
+    
+nav {
+      display: flex;  /*lo vuelve una flexbox, para alinear enlaces*/
+      justify-content: center;
+    }
+nav a {
+      text-decoration: none;  /*elimina subrayado de los enlaces*/
+      color: #fff;
+      padding: 12px 20px;
+      margin: 0 10px;
+      border-radius: 8px;
+      transition: background 0.3s, transform 0.2s;  /* hace el hover más suave*/
+    }
+nav a:hover {
+      background: #666;
+      transform: scale(1.05);
+    }
+
+
+
+footer {
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     background: transparent;
+     border-radius: 50px;
+     margin-top: 200px;
+     text-align: center;
+    }
+footer p {
+      margin-top: 15px;
+      display: inline-block; /* alinea los textos uno al lado del otro*/
+    }
+footer img {
+    width: 50px;
+    height: 50px;
+    padding-left: 45px;
+    vertical-align: middle;  /*la imagen se alinea con el texto*/
+    }
+
+
+h1{
+	font-size: 200px;
+	text-align: center;
+	margin-top: 1%; 
+	background: linear-gradient(180deg,#fff2c7, #fce69d, #fae496, #fad85c, #fac234, #f2b416); /*degrade de fondo*/
+  background-clip: text; /*recorta el degrade a la forma del texto*/
+  color: transparent; /*vuelve el texto trasparente permitiendo que se vea el degrade*/
+}
+h2{
+  color: grey;
+  opacity: 0.5;
+	text-align: center;
+
+
+}
+h3{
+    font-size: 100px;
+    color:#d8e1f0;
+
+}
+h4{
+  font-size: 50px;
+  color:#95aacc;
+}
+p{
+  font-size: 20px;
+  color: white;
+}
+
+/*animación boton nav*/
+.hd{
+	  font-size: 20px;
+    color: white;
+    background: rgba(0, 17, 43, 0.5);
+    opacity: 0.8;
+    border: none; /*elimina bordes por defecto*/
+    border-radius: 50px;
+    box-shadow: 0 0 20px rgba(22, 57, 110);
+    cursor: pointer; /*cambia al hacer hover*/
+    animation: pHD 1.5s infinite ease-in-out; /*animación infinita con trasincion suave*/
+}
+
+@keyframes pHD{
+	0% {
+        transform: scale(1); /*estado inicial*/
+        box-shadow: 0 0 10px rgba(10, 45, 97);
+      }
+      50% {
+        transform: scale(1.1); /*estado medio, se agranda un 10%*/
+        box-shadow: 0 0 20px rgba(22, 57, 110);
+      }
+      100% {
+        transform: scale(1); /*estado final, se achica un 10%*/
+        box-shadow: 0 0 10px rgba(10, 45, 97);
+    }}
+.hd:hover{  /*al hacer hover cambia de color*/
+      color: #00112b ;
+      background:#458eed;
+      opacity: 0.4;
+
+    }
+
+
+.ppp{
+      text-align: center;
+      color: #96affa;
+      text-shadow: 0 0 5px 0 0 15px rgba(143, 170, 250);
+      animation: ppp 1.5s infinite ease-in-out
+
+} 
+@keyframes ppp {
+      0% {
+        transform: scale(1);
+        text-shadow: 0 0 10px rgba(102, 140, 255);
+      }
+      50% {
+        transform: scale(1.1);
+        text-shadow: 0 0 15px rgba(143, 170, 250);
+      }
+      100% {
+        transform: scale(1);
+        text-shadow: 0 0 10px rgba(102, 140, 255);
+      }
+}       
+
+ /*botón de la luna*/
+.bespa{
+	  width: 120px;
+	  height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(22, 57, 110); /*sombra azul*/
+    cursor: pointer;
+    animation: pulso 1.5s infinite ease-in-out;
+}
+.bespa img {
+  height: 120%;
+  opacity: 0.8;
+  object-fit: contain;  /*ajusta la imagen para que no se recorte*/
+}
+@keyframes pulso {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(10, 45, 97);
+      }
+      50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 40px rgba(22, 57, 110);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(10, 45, 97);
+      }
+}
+
+ /*animación cohete*/
+.gif{
+      position: fixed; 
+      top: 50%;
+      left: -200px; 
+      transform: translateY(-50%); /*poneel cohete en el medio de la pantalla*/
+      width: 150px;
+      display: none; /*inicialmente oculto*/
+      z-index: -1;
+    }
+@keyframes recorrer { /*aniamcion del recorrido*/
+      0%   { left: -200px; top: 80%; rotate: 0deg} 
+ 	  50%  { left: 50%; top: 35%; rotate: 45deg}
+  	  100% { left: 100%; top: 0%; rotate: 90deg}
+    }
+.mover {
+      display: block; /*recuerda que estaba oculto*/
+      animation: recorrer 3.5s linear forwards; /*velocidad y tipo del movimiento*/
+    }
+
+
+
+/*grid de constelaciones*/
+.g {
+  display: grid; /*organiza los elementos como cuadrilla*/
+  grid-template-columns: repeat(4, 1fr); /*4 columnas iguales, cada una ocupando una fraccion de espacio*/
+  gap: 40px;
+  padding-top: 40px;
+  justify-items: center ;
+  align-items: center;
+}
+.c {
+  perspective: 1000px; /*profundidad 3d para la rotación*/
+  padding-bottom:35%;
+  width: 300px;
+  height: 200px; 
+}
+.c div {
+  position: absolute; /*superponen las dos caras*/
+  backface-visibility: hidden; /*oculta la cara trasera cuando gira*/
+  transition: transform 0.8s;
+  padding: 15px;
+  border: 4px solid rgba(0, 0, 0, 0.2);
+  border-radius: 25px;
+}
+/*animación de las tarejtas*/
+.c .ad { background: rgba(1, 30, 74, 0.5);color: white; } /*adelante*/
+.c .at { background: rgba(0, 12, 140, 0.2); transform: rotateY(180deg); color: white;justify-content: center; align-items: center;} /*cara de atras ocultta*/
+.c:hover .ad { transform: rotateY(180deg); } /*adelante hover, gira y se oculta*/
+.c:hover .at { transform: rotateY(0deg); } /*atras hover, gira y aparece*/
+.c .at img { /*imagen que aparece con la parte de atras*/
+  padding-top: 5px;
+  width: 100%;
+  height: 100%;
+  border-radius: 25px;}
+
+/*tabla de eclipces*/
+table {
+  width: 100%;
+  border-collapse: collapse; /*une los bordes de laas celdas y tabla en uno solo*/
+  border: 5px solid white;
+  border-radius: 20px;
+  overflow: hidden; /*oculta contenidos que salgan del borde redondeado*/
+}
+td, tr, th { /*estilo celdas y filas*/
+  border: 3px solid #010f26;
+  padding: 10px;
+  font-size: 20px;
+  text-align: center;
+}
+
+table tr:first-child { /*primera fila*/
+  background: rgba(44, 89, 163, 0.8);
+  color: black;
+}
+table tr:nth-child(even):not(:first-child) { /*filas pares, excluyendo la primera fila*/
+  background: rgba(44, 89, 163, 0.2);
+  color: rgba(175, 205, 250, 0.8);
+}
+
+table tr:nth-child(odd):not(:first-child) { /*filas impares, excluyendo la primera fila*/
+  background: rgba(44, 89, 163, 0.2);
+  color: rgba(175, 205, 250, 0.8);
+}
+
+
+/*animación sistema solar*/
+.sun {
+    position: absolute; /*fija el sol en el centro*/
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 150px;
+    z-index: -1;
+  }
+.orb {
+    position: absolute; /*fija cada orbita*/
+    transform-origin: center; /*pone el centro como punto de rotación*/
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+
+  }
+.pl {
+    position: absolute; /*fija cada planeta en su orbita*/
+  }
+@keyframes gorb { /*el giro del planeta alrededor del sol*/
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+@keyframes eje { /*el giro del planeta sobre su eje*/
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  .mer.pl   { left: 70px; height: 20px;} /*distancia con la orbita vecina y tamaño del planeta*/
+  .mer.orb { animation: gorb 2s linear infinite;} /*velocidad a la vuelta al sol*/
+  .ve.pl    { left: 110px; height: 25px}
+  .ve.orb { animation: gorb 6s linear infinite;} 
+  .ti.pl   { left: 130px; height: 50px}
+  .ti.orb{ animation:gorb 10s linear infinite;animation-delay: -8s}
+  .ma.pl    {left: 200px; height: 20px}
+  .ma.orb{ animation: gorb 18s linear infinite; animation-delay: -15s}
+  .jup.pl  { left: 260px; height: 75px}
+  .jup.orb{ animation:gorb 118s linear infinite; animation-delay: -18s}
+  .sat.pl  { left: 390px; animation:none; height: 60px}
+  .sat.orb{  animation:gorb 294s linear infinite; animation-delay: -140s}
+  .ur.pl    { left: 530px; height: 50px}
+  .ur.orb{ animation:gorb 840s linear infinite; animation-delay: -570s}
+  .nep.pl  { left: 660px; height: 35px}
+  .nep.orb{ animation:gorb 1647s linear infinite; animation-delay: -904s}
+
+
+
+
+/*reservas*/
+.r{
+    background: transparent; /*fondo de input transparente*/
+    font-size: 20px;
+    border: none;
+    border-bottom: 2px solid #f2b416;
+    color: #fce69d;
+    margin: 10px; 
+    padding: 5px;
+  }
+.r2{
+  font-size: 30px;
+}
+
+
+
+/*planetas inicio*/
+.ss{
+  position: static; /*posiciona segun el flujo de la paginar*/
+  animation: sPL linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 50%;
+  
+}
+.pl2 {
+    height: 700px;
+    animation: eje 15s linear infinite;
+  }
+
+@keyframes sPL {
+from{opacity: 0.1;
+
+}
+
+to{
+  opacity: 1;
+}
+
+}
+
+
+/*animación de galaxias*/
+
+.vialac{
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  height: 550px;
+  animation: vialac ease-out;
+  animation-timeline: view();
+  animation-range: entry 0% cover 100%;
+    z-index: -1;
+}
+@keyframes vialac{
+  from{ opacity: 0.1;
+    height: 150px;
+    transform: rotate(0deg);
+
+
+  }
+  to{
+    opacity: 0.8;
+    height: 550px;
+      transform: rotate(-55deg);
+  }
+}
+.vialac2{
+  position: absolute;
+  top: 25%;
+  left: 20%;
+  height: 750px;
+  animation: vialac2 ease-out;
+  animation-timeline: view();
+  animation-range: entry 0% cover 100%;
+    z-index: -1;
+}
+@keyframes vialac2{
+  from{ opacity: 0.2;
+    height: 150px;
+    transform: rotate(-10deg);}
+    to{
+    opacity: 0.2;
+    height: 650px;
+    transform: rotate(-35deg);
+  }}
+
+.andro{
+  position: absolute;
+  top: 55%;
+  left: 45%;
+  height: 150px;
+  animation: andro ease-out;
+  animation-timeline: view();
+  animation-range: entry 0% cover 100%;
+    z-index: -1;
+}
+@keyframes andro{
+  from{ opacity: 0.1;
+    height: 450px;
+    transform: rotate(76deg);
+
+
+  }
+  to{
+    opacity: 0.4;
+    height: 150px;
+      transform: rotate(15deg);
+  }
+}
+.andro2{
+  position: absolute;
+  top: 55%;
+  left: 42%;
+  height: 150px;
+  animation: andro2 ease-out;
+  animation-timeline: view();
+  animation-range: entry 0% cover 100%;
+    z-index: -1;
+}
+@keyframes andro2{
+  from{ opacity: 0.2;
+    height: 450px;
+    transform: rotate(75deg);
+
+
+
+  }
+  to{
+    opacity: 0.2;
+    height: 150px;
+    transform: rotate(20deg);
+  }
+}
+
+.casio{
+  position: absolute;
+  top: 65%;
+  left: 85%;
+  height: 550px;
+  animation: casio ease-out;
+  animation-timeline: view();
+  animation-range: entry 0% cover 100%;
+    z-index: -1;
+}
+@keyframes casio{
+  from{ opacity: 0.1;
+    height: 1px;
+    left: 85%;
+    transform: rotate(0deg);
+
+
+  }
+  to{
+    opacity: 0.6;
+    height: 550px;
+    left: 30%;
+      transform: rotate(-55deg);
+  }
+}
+.casio2{
+  position: absolute;
+  top: 65%;
+  left: 85%;
+  height: 750px;
+  animation: casio2 ease-out;
+  animation-timeline: view();
+  animation-range: entry 0% cover 100%;
+    z-index: -1;
+}
+@keyframes casio2{
+  from{ opacity: 0.1;
+    height: 1px;
+    left: 80%;
+    transform: rotate(-10deg);
+}
+  to{
+    opacity: 0.1;
+    height: 750px;
+    left: 30%;
+    transform: rotate(-60deg);
+  }}
+
+
+/*textos animación de inicio*/
+}
+.textito{
+  animation: txs ease-out;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+
+}
+@keyframes txs {
+  from{
+    opacity: 0.1;
+    transform: translate(-100%, 50%) rotate(-25deg);
+
+  }
+  to{
+    opacity: 1;
+    transform: translate(0%, 0%) rotate(0deg);
+
+  }
+}
+.textito2{
+  position: absolute;
+  right: 10px;
+  animation: txs2 ease-out;
+  animation-timeline: view();
+  animation-range: entry 0% cover 50%;
+
+}
+@keyframes txs2 {
+  from{
+    opacity: 0.0;
+    transform: translate(150%, 0%) rotate(25deg);
+
+  }
+  to{
+    opacity: 1;
+    transform: translate(0%, 0%) rotate(0deg);
+
+  }
+}
